@@ -1,0 +1,53 @@
+package com.example.week8_example;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.EditText;
+import android.widget.TextView;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+public class MainActivity extends AppCompatActivity {
+
+    private EditText textInput;
+
+    private TextView textOutput;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_main);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+
+        textInput = findViewById(R.id.inputTextField);
+        textOutput = findViewById(R.id.outputTextField);
+    }
+
+    public void transformText(View view) {
+        System.out.println(textInput.getText());
+
+        StringBuilder sb = new StringBuilder(textInput.getText().toString());
+        sb.reverse();
+
+        textOutput.setText(sb.toString());
+    }
+
+    public void clearText(View view) {
+        textInput.setText("");
+        textOutput.setText("");
+    }
+
+    public void makeUppercase(View view) {
+        String text = textInput.getText().toString();
+        textOutput.setText(text.toUpperCase());
+    }
+}
